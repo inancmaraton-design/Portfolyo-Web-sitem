@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelance Portfolio - Dijital Çözümler</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            animation: fadeInDown 1s;
+        }
+
+        .hero h2 {
+            font-size: 1.8em;
+            font-weight: 400;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #667eea;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #667eea;
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* Services Section */
+        .services {
+            background: #f8f9fa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .price {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #764ba2;
+            margin-top: 20px;
+        }
+
+        .service-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .portfolio-item:hover {
+            transform: scale(1.05);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3em;
+        }
+
+        .portfolio-info {
+            padding: 25px;
+        }
+
+        .portfolio-info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-info p {
+            color: #666;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: #f8f9fa;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5em;
+            color: #667eea;
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+
+        .testimonial-text {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .author-info h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        /* About Section */
+        .about {
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2em;
+            color: #666;
+            line-height: 2;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #f8f9fa;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .contact-item h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .hero h2 {
+                font-size: 1.3em;
+            }
+            
+            .hero p {
+                font-size: 1em;
+            }
+            
+            .section-title {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Adınız Soyadınız</h1>
+        <h2>Sosyal Medya Stratejisti & WordPress Geliştirici</h2>
+        <p>Markaları 30 günde Instagram'da 10K takipçiye ulaştırıyorum</p>
+        <a href="#contact" class="btn">Hemen Teklif İste</a>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">Hizmetlerim</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Sosyal Medya Paketi</h3>
+                    <p>30 profesyonel post tasarımı, caption yazımı ve detaylı performans analizi. Instagram, Facebook ve LinkedIn için özelleştirilmiş içerik stratejisi.</p>
+                    <div class="price">2.500 TL</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>WordPress Web Site</h3>
+                    <p>5 sayfa, SEO optimizasyonu, hız optimizasyonu, mobil uyumlu, yönetim paneli eğitimi dahil. Modern ve profesyonel tasarım.</p>
+                    <div class="price">3.500 TL</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Excel Rapor Otomasyonu</h3>
+                    <p>Veri görselleştirme, otomatik hesaplamalar, dashboard tasarımı ve interaktif grafikler ile iş süreçlerinizi hızlandırın.</p>
+                    <div class="price">1.500 TL</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Logo & Marka Tasarımı</h3>
+                    <p>Kurumsal kimlik tasarımı, logo, kartvizit, sosyal medya görselleri. 3 revizyon hakkı ile marka kimliğinizi oluşturun.</p>
+                    <div class="price">Fiyat Al</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">✍️</div>
+                    <h3>İçerik Yazarlığı & Çeviri</h3>
+                    <p>SEO uyumlu blog yazıları, web site içerikleri, ürün açıklamaları. İngilizce-Türkçe profesyonel çeviri hizmeti.</p>
+                    <div class="price">Fiyat Al</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio">
+        <div class="container">
+            <h2 class="section-title">Çalışmalarım</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-img">📱</div>
+                    <div class="portfolio-info">
+                        <h3>Sosyal Medya Kampanyası</h3>
+                        <p>E-ticaret markası için 90 günde 15K organik takipçi artışı sağlayan Instagram stratejisi.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img">💻</div>
+                    <div class="portfolio-info">
+                        <h3>Kurumsal Web Sitesi</h3>
+                        <p>WordPress ile geliştirilmiş, SEO optimizasyonlu 8 sayfalık profesyonel web sitesi.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img">🎨</div>
+                    <div class="portfolio-info">
+                        <h3>Logo Tasarımları</h3>
+                        <p>Farklı sektörlerden 20+ marka için oluşturulmuş minimal ve modern logo tasarımları.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-img">📊</div>
+                    <div class="portfolio-info">
+                        <h3>Excel Dashboard</h3>
+                        <p>Satış ekibi için geliştirilen otomatik raporlama ve veri analizi sistemi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Müşteri Yorumları</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Sosyal medya stratejisi sayesinde 2 ayda takipçi sayımız 3 katına çıktı. Hızlı, profesyonel ve sonuç odaklı çalışma tarzı için teşekkür ederiz!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AY</div>
+                        <div class="author-info">
+                            <h4>Ahmet Yılmaz</h4>
+                            <p>CEO, TechStart A.Ş.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Web sitemiz tam istediğimiz gibi oldu. Hızlı teslimat, kolay yönetim paneli ve sürekli destek için minnettarız. Kesinlikle tavsiye ediyorum!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ZK</div>
+                        <div class="author-info">
+                            <h4>Zeynep Kara</h4>
+                            <p>Kurucu, BeautyBox</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Excel otomasyonu sayesinde raporlama süremiz 4 saatten 15 dakikaya düştü. İş süreçlerimizi çok kolaylaştırdı. Harika bir çalışma!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MÇ</div>
+                        <div class="author-info">
+                            <h4>Mehmet Çelik</h4>
+                            <p>Satış Müdürü, GlobalTrade</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2 class="section-title">Hakkımda</h2>
+            <div class="about-content">
+                <p>Dijital dünyada sonuç odaklı çözümler üretiyorum. Sosyal medya yönetiminden web geliştirmeye, grafik tasarımdan içerik yazarlığına kadar geniş bir yelpazede hizmet veriyorum.</p>
+                <p>Hızlı teslimat ve müşteri memnuniyeti benim için öncelik. Her projede işinizin büyümesine katkı sağlayacak stratejik çözümler sunuyorum.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">İletişim</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <h3>E-posta</h3>
+                    <a href="mailto:inancmaraton@gmail.com">inancmaraton@gmail.com</a>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/905xxxxxxxxx" target="_blank">+90 5XX XXX XX XX</a>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">💼</div>
+                    <h3>Freelance Profiller</h3>
+                    <a href="#" target="_blank">Bionluk</a><br>
+                    <a href="#" target="_blank">Upwork</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Tüm Hakları Saklıdır.</p>
+    </footer>
+</body>
+</html>
